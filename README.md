@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🚀 Codeweet
 
 Codeweet is a Django-based web application where developers can share short coding posts, ideas, and updates — a lightweight social platform for programmers.
@@ -114,3 +115,6 @@ This project is open-source and available under the **MIT License**.
 ## 👨‍💻 Author
 
 Built with dedication while learning full-stack Django development.
+=======
+# codeweet
+>>>>>>> 023aa848d9175ace4d69362df94846c9248cb13d
