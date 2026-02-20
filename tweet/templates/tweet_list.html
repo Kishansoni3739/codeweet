@@ -1,0 +1,52 @@
+{% extends "layout.html" %} 
+{% block title %}
+Codeweet App 
+{% endblock %} 
+{% load static %}
+{%block content %}
+
+  <h1 class="text-center mt-4">Weets</h1>
+  <a class="btn btn-primary mb-4" href="{% url 'tweet_create' %}">Create New Weet</a>
+  {% comment %} Add a heading to show which category you are viewing, if desired {% endcomment %}
+  {% if filter_category %}
+    <h2 class="mt-4">Weets in Category: {{ filter_category }}</h2>
+  {% endif %}
+  {% if query %}
+    <h3 class="text-danger">Search Results for: "{{ query }}"</h3>
+  {% endif %}
+  <div class="container row gap-3">
+    {% for tweet in tweets %}
+    <div class="card" style="width: 18rem;">
+      {% if tweet.is_important %}
+        <i class="bi bi-bookmarks-fill text-danger border border-danger rounded mt-1 p-1" style="font-size: 20px;"><span class="mx-3 h4">Important !</span></i>
+      {% endif %}
+      {% if tweet.photo %}
+        <img src="{{tweet.photo.url}}" class="mt-2 card-img-top" alt="...">
+      {% endif %}
+      <div class="card-body">
+        <h5 class="card-title">{{tweet.title}}</h5>
+        <p class="card-text">{{tweet.text|truncatechars:100|safe}}</p>
+      </div>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item"> By : <span class="fw-bolder">{{ tweet.user.username|title }}</span></li>
+        <li class="list-group-item">Category: <span class="text-uppercase fw-bolder">{{ tweet.category }}</span></li>
+      </ul>
+      <div class="card-body">
+        <a href="{% url 'tweet_read' tweet.id %}" style="background-color: #060838;" class="btn text-light">Read</a>
+        {% if tweet.user == request.user %}
+          <a href="{% url 'tweet_edit' tweet.id %}" class="btn btn-warning">Edit</a>
+          <a href="{% url 'tweet_delete' tweet.id %}" class="btn btn-danger">Delete</a>
+        {% endif %}
+      </div>
+    </div>
+    {% empty %}
+    
+        <div class="alert alert-info mt-4" role="alert">
+            <h4 class="alert-heading">Sorry!</h4>
+            <p>No weets available.</p>
+        </div>
+
+    <!-- End the FOR loop -->
+    {% endfor %}
+  </div>
+{% endblock %}

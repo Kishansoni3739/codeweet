@@ -1,0 +1,26 @@
+{% extends 'dashboard/base.html' %}
+
+{% block content %}
+
+<div class="d-flex flex-column">
+        <div class="d-flex justify-content-center p-2 mt-2">
+            <h1 class="">{{ tweet.title }}</h1>
+        </div>
+        <div class="d-flex justify-content-center p-2">
+            <img src="{{ tweet.photo.url }}" class="img-fluid" style="max-width: 60%;" alt="...">
+        </div>
+        <div class="p-2 mt-3">
+            <p class="text-uppercase fw-bold">Published:-  {{ tweet.created_at }}</p>
+        </div>
+
+        <!-- The full text, no truncation needed here -->
+        <div class="p-2 fs-3">
+            <hr>
+        </br> {{ tweet.text|safe }}
+            <!-- Use |safe if you are sure the content is clean HTML and you want to render it as such -->
+        </div>
+        
+        <span><a class=" m-5 btn btn-warning" href="{% url 'all_weets' %}">Back Weets</a></span>
+    </div>
+
+{% endblock %}

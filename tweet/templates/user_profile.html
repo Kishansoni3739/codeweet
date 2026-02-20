@@ -1,0 +1,148 @@
+{% extends "layout.html" %}
+
+{% block title %}User Profile{% endblock %}
+
+{% block content %}
+<style>
+/* Profile picture */
+.profile-pic-container {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid #000000ff;
+    margin: auto;
+}
+.profile-pic-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* User Weets */
+.weet-card {
+    display: flex;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    background-color: #fff;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.weet-card img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+.weet-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.weet-title {
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.weet-text {
+    margin-bottom: 5px;
+}
+
+.weet-time {
+    font-size: 0.8rem;
+    color: #666;
+}
+</style>
+
+<div class="container mt-5">
+    <div class="card shadow-lg p-4 mx-auto" style="max-width: 650px; border-radius: 15px;">
+        
+        <!-- Profile Picture -->
+        <div class="text-center profile-pic-container">
+            {% if request.user.profile.profile_photo %}
+                <img src="{{ request.user.profile.profile_photo.url }}">
+            {% else %}
+                <img src="/media/profile_photos/default.png">
+            {% endif %}
+        </div>
+
+        <!-- Username & Email -->
+        <h2 class="text-center mt-3 fw-bold">{{ request.user.username|title }}</h2>
+        <p class="text-center text-muted">{{ request.user.email }}</p>
+
+        <hr>
+
+        <!-- Profile Details -->
+        <div class="mt-4">
+            <h5 class="fw-semibold">Profile Details</h5>
+            <ul class="list-group mt-3">
+                <li class="list-group-item d-flex justify-content-between">
+                    <strong>Bio:</strong> <span>{{ request.user.profile.bio|default:"-" }}</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                    <strong>Location:</strong> <span>{{ request.user.profile.location|default:"-" }}</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                    <strong>Birth Date:</strong> 
+                    <span>
+                        {% if request.user.profile.birth_date %}
+                            {{ request.user.profile.birth_date|date:"M d, Y" }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                    <strong>Date Joined:</strong> 
+                    <span>{{ request.user.date_joined|date:"M d, Y" }}</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                    <strong>Last Login:</strong> 
+                    <span>{{ request.user.last_login|date:"M d, Y H:i" }}</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Edit Button -->
+        <div class="text-center mt-4">
+            <a href="{% url 'update_profile' %}" class="btn btn-primary px-4">Edit Profile</a>
+        </div>
+        <hr>
+
+        <!-- User Weets -->
+        <div class="mt-4">
+            <h5 class="fw-semibold mb-3">Weets</h5>
+
+            {% if tweets %}
+                {% for tweet in tweets %}
+                <div class="weet-card">
+                    <!-- Profile pic for each tweet -->
+                    <img src="{{ request.user.profile.profile_photo.url }}" alt="Profile Pic">
+                    
+                    <!-- Tweet content -->
+                    <div class="weet-content">
+                        {% if tweet.title %}
+                            <div class="weet-title">{{ tweet.title }}</div>
+                        {% endif %}
+                        <div class="weet-text">{{ tweet.content }}</div>
+                        <div class="weet-time">{{ tweet.created_at|date:"M d, Y H:i" }}</div>
+                    </div>
+                    <a href="{% url 'tweet_detail' tweet.id %}?from=profile" class="btn btn-success align-self-center" >Open</a>
+                    <a class="btn btn-warning align-self-center mx-2" >Edit</a>
+                    <a class="btn btn-danger align-self-center" >Delete</a>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="text-muted">This user has not posted any weets yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'dashboard/base.html' %}
+
+{% block content %}
+<div class="container mt-4" style="max-width: 650px;">
+    
+    <div class="p-4 rounded" style="background:#f7f7f9; border:1px solid #e3e3e3;">
+        
+        <h3 class="mb-4" style="font-weight:600;">Add New User</h3>
+
+        <form method="post">
+            {% csrf_token %}
+            
+            {% for field in form %}
+            <div class="mb-3">
+                <label style="font-weight:600; margin-bottom:4px;">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    <small style="color:#d9534f;">{{ field.errors.0 }}</small>
+                {% endif %}
+            </div>
+            {% endfor %}
+
+            <button 
+                style="background:#4b7bec; border:none; padding:10px 16px; 
+                       color:white; border-radius:6px; font-weight:600;">
+                Create User
+            </button>
+        </form>
+
+        <a href="{% url 'admin-panel' %}" class="btn btn-warning mt-2">Back</a>
+    </div>
+
+</div>
+{% endblock %}

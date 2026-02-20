@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Codeweet App
+{% endblock %}
+
+{% block content %}
+
+<h1 class="text-center mt-4">Deletion Page</h1>
+<form method="post" class="mt-5">
+    {% csrf_token %}
+    <p class="fw-bold fs-2 mt-4 text-danger">Are you sure you want to delete this weet?</p>
+    <button type="submit" class="btn btn-danger fw-bolder">Delete</button>
+    <a href="{% url 'tweet_list' %}" class="btn btn-secondary fw-bolder ">Cancel</a>
+</form>
+{% endblock %}
